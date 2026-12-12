@@ -1,0 +1,54 @@
+#fromAudio{width:100%;border-color:var(--edge);margin:2px 0 7px}
+#customize,#back{flex:none;border-color:#474d51;background:#25292b}
+#customize:hover,#back:hover,.waveStyles [aria-pressed=true],#customize.custom{background:#c2f57812;color:var(--lime);border-color:#c2f57865}
+.dial{isolation:isolate}
+.asset,#wave{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+.asset{aspect-ratio:1}
+.asset img,.asset video{width:100%;height:100%;object-fit:contain}
+#wave{width:104%;height:auto;left:50%;max-width:none;fill:none;stroke:none;filter:drop-shadow(0 0 5px currentColor)}
+#wave>g{animation:shift 2s linear infinite}
+#wave[data-ring=true]>g{animation-name:spin;transform-origin:center}
+@keyframes shift{to{transform:translateX(-100%)}}
+#stage[data-fx=none] .orbit{opacity:0}
+#stage[data-fx=none]:before{display:none}
+#layers{gap:16px;overflow:auto;max-height:max(640px,100dvh - 115px)}
+#layers>*{flex:none}
+#layers button{min-height:35px;font-size:13px;padding-inline:8px}
+#layers input{accent-color:var(--lime)}
+#layers b{margin-right:auto;font-size:14px;font-weight:550}
+#layers small,.padHelp span{color:var(--muted);font-size:12px}
+.subhead{margin-bottom:9px}
+.subhead label{gap:4px;align-items:center}
+#pad:not(#droid){width:100%;height:104px;background:repeating-linear-gradient(90deg,#17191b 0 19px,#282e2d 20px);border:1px solid var(--edge);border-radius:7px;touch-action:none;cursor:crosshair;display:block}
+.padHelp{gap:3px}
+.padHelp span{margin-right:auto}
+.waveStyles button{flex:1;background:var(--field);border-color:var(--edge)}
+.waveStyles{margin:4px 0 9px}
+.slider{align-items:center;gap:10px;height:31px}
+.slider input{flex:1;min-width:20px}
+.slider output{width:38px}
+.media{border-top:1px solid var(--edge);padding-top:14px}
+.media .row button{border:1px dashed #46494c}
+.media .slider:first-child{margin-top:7px}
+@media(max-width:930px){#layers{max-height:none}}
+@media(max-width:740px){
+ nav{grid-template-columns:repeat(4,1fr);gap:4px}
+ #states{display:contents}
+ #states button,#cycle{font-size:12px;width:100%;justify-content:center;padding:0 2px;gap:4px}
+ #states svg:not(#droid){width:15px}
+ #layers button{min-height:42px}
+ .slider{height:40px}
+ .drawing:not(.focus) #preview{position:sticky;top:0;z-index:2}
+ .drawing:not(.focus) #caption{display:none}
+ .drawing #layers :is(button,input,#pad){scroll-margin-top:calc(125px + min(49vw,23dvh))}
+ .drawing:not(.focus) #stage{padding:50px 8px 55px}
+ .drawing .transport{bottom:6px}
+ .drawing .tools{top:5px}
+ .drawing:not(.focus) .dial{width:min(49vw,23dvh)}
+}
+@media(max-width:379px){
+ #states svg:not(#droid){display:none}
+}
+@media(max-height:500px){
+ .drawing:not(.focus) #preview{position:relative}
+}

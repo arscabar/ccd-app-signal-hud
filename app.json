@@ -1,0 +1,86 @@
+{
+  "id": "signal-hud",
+  "name": "Signal HUD",
+  "version": "0.6.0",
+  "description": "목소리로 허브 세션을 찾아 일을 맡기고 답을 받습니다. HUD에서 직접 검색하고 파일을 만들 수 있습니다. 음성 인식은 허브 PC 또는 지정한 Linux GPU 서버에서 처리합니다.",
+  "type": "url",
+  "entryUrl": "http://127.0.0.1:{{SIGNAL_PORT}}/",
+  "healthPath": "/health",
+  "requires": {
+    "ccd": ">=1.0.0",
+    "plugins": [
+      "web-apps"
+    ]
+  },
+  "settings": [
+    {
+      "key": "SIGNAL_PORT",
+      "type": "text",
+      "label": "앱 포트",
+      "default": "4796"
+    },
+    {
+      "key": "SIGNAL_GPU",
+      "type": "text",
+      "label": "원격 GPU 키 (선택)",
+      "description": "허브 GPU 목록의 서버ID:번호. 예시 gpu-lab:0"
+    },
+    {
+      "key": "SIGNAL_GPU_DIR",
+      "type": "text",
+      "label": "Linux 서버 전용 폴더",
+      "description": "공백 없는 절대 경로. 새로 설치할 때는 전용 빈 폴더를 사용하세요."
+    },
+    {
+      "key": "SIGNAL_GPU_MODELS",
+      "type": "text",
+      "label": "서버에 설치할 음성 모델",
+      "description": "buzz, cohere, qwen, univa 중 필요한 항목을 쉼표로 구분합니다. 자동 모드는 첫 모델을 사용합니다.",
+      "default": "buzz"
+    }
+  ],
+  "actions": [
+    {
+      "id": "start",
+      "label": "시작",
+      "kind": "command",
+      "cmd": "node launch.cjs"
+    },
+    {
+      "id": "stop",
+      "label": "앱 중지",
+      "kind": "command",
+      "cmd": "node launch.cjs stop"
+    },
+    {
+      "id": "gpu-install",
+      "label": "GPU 서버 설치 · 모델 다운로드",
+      "kind": "command",
+      "cmd": "node baekdu/register.mjs install",
+      "timeoutSec": 5400
+    },
+    {
+      "id": "gpu-connect",
+      "label": "기존 GPU 서버 점검 후 연결",
+      "kind": "command",
+      "cmd": "node baekdu/register.mjs check",
+      "timeoutSec": 90
+    },
+    {
+      "id": "chat-models",
+      "label": "대화 모델 목록 갱신",
+      "kind": "command",
+      "cmd": "node register-chat.mjs"
+    }
+  ],
+  "usage": "시작 후 웹 화면을 여세요. 원격 인식은 설정에 GPU 키와 전용 폴더, 모델을 넣고 GPU 서버 설치 또는 기존 서버 연결을 실행하세요. 설치할 때만 필요한 가중치를 서버에 받습니다.",
+  "store": {
+    "category": "생산성·관리",
+    "tagline": "직접 처리와 세션 위임을 한 화면에서 · 음성 인식 위치와 모델 선택",
+    "icon": "icon.svg",
+    "screenshots": [
+      "screenshots/desktop.png",
+      "screenshots/mobile.png"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+@media(max-width:950px){
+ #instruments{display:none}
+ .live .actions #audioPrefs{display:flex}
+ .live main{grid-template-columns:minmax(0,1fr) minmax(300px,42%);width:100%;padding:8px 2vw 3dvh}
+ .live header{height:64px}
+}
+@media(max-width:690px){
+ .live header{height:58px;padding:0 max(12px,4vw)}
+ .live h1{font-size:15px;gap:6px;letter-spacing:.06em}
+ .live .actions{gap:5px}
+ .live header a,.live header button{padding:0 9px;gap:5px}
+ .live .actions button{width:39px}
+ .live main{display:flex;flex-direction:column;gap:16px;max-width:480px;padding:10px 4vw max(16px,env(safe-area-inset-bottom))}
+ #core{width:100%}
+ .live .dial{width:min(71vw,34dvh,316px)}
+ .live #caption{margin-top:6px}
+ .live #message{font-size:14px;margin-top:1px}
+ .live #stateTitle{font-size:21px}
+ #speech{margin-top:13px}
+ #microphone,#cancelMic{height:46px;font-size:15px}
+ #microphone{padding:0 29px}
+ #cancelMic{width:46px}
+ #hint{margin-top:7px;font-size:12px}
+ #conversation{height:auto;width:100%;flex:auto;min-height:295px;padding:14px;max-height:max(340px,51dvh)}
+ #conversation .sectionTitle{padding-bottom:9px}
+ .bubble{font-size:14px;padding:9px 12px;margin:11px 0}
+ #quick{display:none}
+ #draft,.live select{font-size:16px}
+ #draft{height:50px}
+ #sent{margin-top:6px}
+ .live dialog{width:94vw}
+ #mobileControls .glass{padding:16px}
+ #transcript{overscroll-behavior:auto}
+}
+@media(max-width:374px){
+ .live header a i[data-icon]{display:none}
+ .live h1 i svg:not(#droid){width:26px;height:26px}
+ .live header{padding:0 10px}
+ .live h1{letter-spacing:0;font-size:14px}
+}
+@media(max-width:690px) and (max-height:740px){
+ .live header{height:48px}
+ .live main{padding-block:4px 8px;gap:8px}
+ .live .dial{width:min(55vw,27dvh)}
+ .live #caption{margin-top:2px}
+ #speech,#hint{margin-top:5px}
+ #conversation{min-height:230px;padding:10px 12px}
+ #conversation .sectionTitle{padding-bottom:6px}
+ #transcript{min-height:62px}
+ .bubble{margin:7px 0;padding:6px 11px;font-size:13px}
+ #write{padding:7px}
+ #draft{height:42px}
+}
+@media(min-width:691px) and (max-height:690px){
+ .live header{height:52px}
+ .live main{padding-block:5px 10px}
+ .live .dial{width:min(92%,45dvh)}
+ #instruments{gap:9px}
+ .glass{padding:12px 15px}
+ #conversation{height:max(460px,100dvh - 76px)}
+ #quick{margin:7px 0}
+ #quick button{min-height:33px}
+ #clock{font-size:32px}
+ #controls label[for=model],#autoLabel{margin-top:8px}
+ #autoLabel{padding-top:9px}
+}
+@media(max-height:530px) and (min-width:691px){
+ .live main{align-items:start}
+ #core{position:sticky;top:0}
+ .live .dial{width:min(42dvh,95%)}
+ #microphone,#cancelMic{height:42px}
+}

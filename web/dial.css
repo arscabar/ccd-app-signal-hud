@@ -1,0 +1,19 @@
+#core{min-width:0;display:grid;isolation:isolate;position:relative;justify-items:center}
+.live #stage{padding:0;width:100%}
+.live .dial{width:min(94%,51dvh,640px)}
+.live .dial:before{content:'';position:absolute;inset:6%;border-radius:50%;background:radial-gradient(#1a314c88,#06183152 65%,#77d6ff18);z-index:-1}
+.live #figure{inset:15%}
+.spectrum{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 4px currentColor);opacity:.92}
+.live #caption{margin-top:clamp(10px,2vh,24px);min-height:0;text-shadow:0 2px 6px #0d1b39,0 0 18px #111b3f}
+.live #stateTitle{font-size:clamp(23px,2.15vw,37px);color:var(--text);letter-spacing:.08em}
+.live #message{margin-top:4px;color:#f6fbff;font-size:clamp(15px,1.2vw,20px)}
+#speech{display:flex;gap:10px;align-items:center;margin-top:clamp(15px,3vh,32px)}
+#microphone,#cancelMic{background:#071932f0;border:1px solid var(--mint);font-size:16px;height:54px;color:var(--mint);border-radius:30px;box-shadow:0 0 20px #21698577,0 4px 17px #0b133699}
+#microphone{padding:0 clamp(19px,3vw,54px);font-weight:700}
+#cancelMic{width:54px;color:white;border-color:var(--muted)}
+#microphone svg:not(#droid){width:21px;height:21px}
+#stage[data-state=listen]+#speech #microphone{background:var(--mint);color:#0a2130}
+#hint:has(small){background:var(--glass);padding:10px;border:1px solid var(--edge);border-radius:12px;text-shadow:none}
+#hint small{display:block;font-size:12px;color:var(--muted)}
+#hint a{display:inline-flex;align-items:center;min-height:40px;font-weight:bold;color:var(--mint);text-underline-offset:4px}
+#hint{width:95%;text-align:center;color:#e2efff;line-height:1.6;font-size:13px;margin:12px 0 0;text-shadow:0 1px 5px #000,0 0 8px #0a1836}

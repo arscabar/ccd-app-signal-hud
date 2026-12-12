@@ -1,0 +1,35 @@
+{
+ "sense":{
+  "label":"SenseVoice Small",
+  "engine":"sense","mb":240,
+  "repo":"csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17",
+  "rev":"2365baeacb507f821a0c8120fcee3d484dba7a07",
+  "files":{
+   "tokens.txt":["tokens.txt","f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc"],
+   "model.onnx":["model.int8.onnx","c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"]
+  }
+ },
+ "whisper":{
+  "label":"Whisper Base",
+  "engine":"whisper","mb":161,
+  "repo":"csukuangfj/sherpa-onnx-whisper-base",
+  "rev":"bb53ee204431c90d314c1cc08d28d23e5b7927cc",
+  "files":{
+   "tokens.txt":["base-tokens.txt","b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"],
+   "encoder.onnx":["base-encoder.int8.onnx","0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11"],
+   "decoder.onnx":["base-decoder.int8.onnx","9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d"]
+  }
+ },
+ "zipformer":{
+  "label":"Zipformer 한국어",
+  "engine":"zipformer","mb":141,
+  "repo":"k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16",
+  "rev":"84fd200583460a3adb7f68b8dd6a740359a775ff",
+  "files":{
+   "tokens.txt":["tokens.txt","016bdf0965029263b7ad01b742366ee542ef0bef38261510e8176ff6f2e9e668"],
+   "encoder.onnx":["encoder-epoch-99-avg-1.int8.onnx","8d0b1aa24fbedd4e3948564ab7facd151b8ce9b0c48fc987c541de2de3af5697"],
+   "decoder.onnx":["decoder-epoch-99-avg-1.onnx","b29cfb4575141e50a30a22b2c4579934f3d4f45b83c9c8c08c3aef5a3fa7abfc"],
+   "joiner.onnx":["joiner-epoch-99-avg-1.int8.onnx","128b80a66a1f718488af8560f9d15895109b99ff3e573f0a0130e03774ef1ced"]
+  }
+ }
+}

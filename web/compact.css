@@ -1,0 +1,64 @@
+@import 'dialog.css';
+@media(max-width:1120px){
+ header{height:64px}
+ nav{padding-inline:10px}
+ #states button{gap:9px}
+ .dial{width:min(96%,46vh)}
+ .tools{gap:6px}
+ .tools button{padding:0 8px}
+}
+@media(max-width:930px){
+ main{grid-template-columns:minmax(0,1fr) 315px;grid-template-rows:auto 1fr}
+ nav{grid-column:1/-1;border:0;border-bottom:1px solid var(--edge);padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ nav .label,#states i{display:none}
+ #states{display:flex;overflow:auto;scrollbar-width:thin;scrollbar-color:#393d40 transparent;padding:3px}
+ #states button{flex:none;font-size:13px;height:44px;padding:0 9px;width:auto;gap:7px}
+ #cycle{margin:auto}
+ .dial{width:min(99%,45vh)}
+ header{gap:11px}
+ .page{padding-left:13px}
+ #preview{min-height:465px}
+ .tools b{font-size:12px}
+}
+@media(max-width:740px){
+ header{height:58px;padding:0 13px}
+ .page,.actions button span,.hint{display:none}
+ .actions{gap:0}
+ header button{padding:0 10px;min-height:41px}
+ .primary{padding-inline:14px;margin-left:5px}
+ .brand{font-size:20px}
+ .brand em{font-size:16px}
+ .brand i svg:not(#droid){margin-right:6px;width:25px}
+ main{display:block}
+ nav{padding:6px 10px;gap:3px}
+ #cycle{width:41px;height:44px;min-height:40px;padding:0}
+ #cycle span{position:absolute;clip-path:inset(50%)}
+ #preview{min-height:0}
+ .tools,.transport{left:12px;right:12px}
+ .tools{top:8px}
+ .transport{bottom:13px;gap:10px}
+ .tools button,.transport button{font-size:12px;min-height:40px}
+ #stage{padding:54px 9px 68px}
+ .dial{width:min(70vw,28dvh,320px)}
+ #caption{margin-top:8px;min-height:58px}
+ #stateTitle{font-size:22px}
+ #message{margin-top:3px;font-size:14px}
+ aside{border-left:0;border-top:1px solid var(--edge);padding:12px 18px 23px;gap:17px}
+ .title{padding-bottom:9px}
+ button,select,#text{min-height:44px}
+ #text,select{font-size:16px}
+ #level{height:32px}
+ .colors{padding-block:6px}
+ .swatch{position:relative}
+ .swatch:before{content:'';position:absolute;inset:-7px -3px}
+ footer{padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){
+ .brand em{display:none}
+ .swatch,#custom{width:25px;height:25px;min-height:25px}
+}
+.focus header,.focus nav,.focus aside,.focus footer{display:none}
+.focus main{display:grid;grid-template-columns:1fr;grid-template-rows:1fr}
+.focus .dial{width:min(90vw,55dvh,640px)}
+.focus #preview{min-height:100dvh}
+.focus #stage{padding:80px 12px}

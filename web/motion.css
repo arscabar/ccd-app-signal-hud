@@ -1,0 +1,27 @@
+.spin{transform-origin:50% 50%}
+[data-fx=orbit] .spin{animation:spin 13s linear infinite}
+[data-fx=breathe] #figure{animation:breathe 3s ease-in-out infinite}
+#stage:not([data-fx=none]) #eyes{animation:blink 4.2s ease-in-out infinite}
+
+#stage:not([data-fx=none]) .head{animation:bob 3.8s ease-in-out infinite}
+[data-fx=wave] .pulse{inset:6%;border:3px solid currentColor;border-radius:50%;animation:pulse 1.7s ease-out infinite;box-shadow:0 0 18px currentColor}
+[data-fx=scan] .scanner{top:50%;height:2px;left:10%;width:80%;background:currentColor;box-shadow:0 0 11px currentColor;animation:scan 1.85s ease-in-out infinite alternate}
+[data-fx=star] .spark{inset:0;animation:star 1.5s ease-out infinite}
+.spark:before,.spark:after{position:absolute;left:50%;top:50%;content:'';width:2%;height:2%;border-radius:50%;box-shadow:16em 5em,14em -7em,-4em -16em,-13em -11em,-16em 9em,3em 17em,11em 11em,-14em -2em}
+.spark{container-type:inline-size;display:none}
+[data-fx=star] .spark{display:block}
+.spark:before,.spark:after{font-size:3cqw}
+.spark:after{transform:rotate(18deg) scale(.9);color:#fff}
+[data-state=wait] .head{transform:rotate(9deg)}
+[data-state=talk]:not([data-fx=none]) #mouth{transform-origin:160px 167px;animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{from{transform:scaleY(.48)}to{transform:scaleY(1.24)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes blink{0%,40%,44%,100%{transform:scaleY(1)}42%{transform:scaleY(.09)}}
+@keyframes breathe{50%{transform:translateY(-4%) scale(1.03)}}
+@keyframes pulse{0%{transform:scale(.72);opacity:.88}100%{transform:scale(1.18);opacity:0}}
+@keyframes scan{from{transform:translateY(-9vh)}to{transform:translateY(9vh)}}
+@keyframes star{0%{transform:scale(.59);opacity:0}26%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}

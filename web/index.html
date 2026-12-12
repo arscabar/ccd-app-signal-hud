@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141617">
+<title>Signal HUD · 상태 편집기</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="compact.css">
+<link rel="stylesheet" href="layers.css">
+<script type="module" src="main.mjs"></script>
+</head>
+<body>
+<header>
+ <strong class="brand" id="home"><i data-icon="logo"></i>Signal <em>HUD</em></strong>
+ <span class="page">상태 편집기</span>
+ <div class="actions">
+  <button id="load" aria-label="테마 불러오기" title="테마 불러오기"><i data-icon="load"></i><span>불러오기</span></button>
+  <button id="export" aria-label="테마 내보내기" title="테마 내보내기"><i data-icon="export"></i><span>내보내기</span></button>
+  <button id="save" class="primary"><i data-icon="check"></i>저장</button>
+ </div>
+</header>
+<main>
+ <nav>
+  <div class="label">상태 목록 <span>07</span></div>
+  <div id="states" role="group" aria-label="편집 상태"></div>
+  <button id="cycle"><i data-icon="play"></i><span>전체 재생</span></button>
+ </nav>
+ <section id="preview" aria-label="HUD 미리보기">
+  <div class="tools">
+    <b id="mode">미리보기</b>
+    <button id="speaker" aria-label="상태음 끄기" title="상태음 끄기"></button>
+    <button id="full" title="HUD 보기"><i data-icon="expand"></i>HUD 보기</button>
+  </div>
+  <div id="stage"></div>
+  <div class="transport">
+   <button id="replay"><i data-icon="replay"></i>다시 재생</button>
+   <button id="link"><i data-icon="link"></i>허브 연결</button>
+  </div>
+ </section>
+ <aside id="settings" aria-label="상태 세부 설정"></aside>
+ <aside id="layers" aria-label="내 효과 편집" hidden></aside>
+</main>
+<footer><span id="record" role="status">설정 불러오는 중…</span><span class="hint"><kbd>←</kbd> <kbd>→</kbd> 상태 이동　 <kbd>Space</kbd> 다시 재생</span></footer>
+<div id="notice" role="status" hidden></div>
+<dialog id="sessions" aria-labelledby="choose">
+ <h2 id="choose">허브 세션 선택</h2>
+ <p>선택한 세션의 상태만 읽습니다.</p>
+ <div id="choices" aria-live="polite"></div>
+ <button id="dismiss">닫기</button>
+</dialog>
+<input id="file" type="file" hidden>
+</body>
+</html>

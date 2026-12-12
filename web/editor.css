@@ -1,0 +1,36 @@
+nav{padding:32px 14px 25px;border-right:1px solid var(--edge);display:flex;flex-direction:column}
+.label,label{justify-content:space-between;display:flex;font-size:13px;font-weight:550;color:#cdd1d5}
+.label span{font:12px var(--mono);color:var(--muted)}
+nav .label{margin:0 12px 19px}
+#states{display:grid;gap:6px}
+#states button{height:49px;width:100%;color:#c3c8cb;gap:13px;justify-content:flex-start;font-size:15px}
+#states i{margin-left:auto;border-radius:50%;width:7px;height:7px;background:var(--dot)}
+#states button[aria-pressed=true],.tiles [aria-pressed=true]{background:#c2f57810;color:var(--lime);border-color:#c2f5784a}
+#cycle{margin-top:auto;border-color:var(--edge);background:var(--field);min-height:44px}
+aside{padding:22px clamp(19px,1.85vw,30px) 26px;border-left:1px solid var(--edge);display:flex;flex-direction:column;gap:clamp(17px,2.7vh,29px)}
+.title{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+h1,h2{font-size:19px;font-weight:700;letter-spacing:-.035em}
+#reset{padding-inline:4px;color:var(--muted);font-size:13px}
+#reset svg{width:15px}
+.field{display:grid;gap:10px}
+.row{gap:8px}
+.tiles button,.sound button,select,#text{height:41px;border:1px solid var(--edge);background:var(--field);border-radius:8px}
+.tiles button{height:76px;flex:1;flex-direction:column;font-size:13px;gap:6px}
+.tiles svg:not(#droid){height:24px;width:24px}
+.upload{gap:5px}
+.upload button{font-size:13px;color:var(--muted);border:1px dashed #44494d}
+#image{flex:1}
+select,#text{width:100%;padding:0 11px}
+.sound select{flex:1}
+.sound button{width:42px}
+.colors{justify-content:space-between;gap:5px}
+.swatch,#custom{width:28px;min-height:28px;height:28px;border:0;padding:0;border-radius:50%;background:var(--swatch)}
+.swatch svg{color:#18221a;display:none}
+.swatch:hover:not(:disabled){background:var(--swatch);outline:1px solid white}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--swatch)}
+.swatch[aria-pressed=true] svg{display:block}
+#custom{background:conic-gradient(#ff8787,#f6df8c,#64edbe,#74a6ff,#dd8aff,#ff8787)}
+#custom::-webkit-color-swatch{border:4px solid var(--panel);border-radius:50%}
+.volume{margin-top:4px;color:var(--muted)}
+#level{flex:1;accent-color:var(--lime)}
+output{font:12px var(--mono);min-width:38px;text-align:right}

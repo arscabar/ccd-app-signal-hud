@@ -1,0 +1,10 @@
+dialog{color:var(--text);background:var(--panel);border-radius:16px;width:min(380px,91vw);padding:23px;border:1px solid var(--edge)}
+dialog::backdrop{background:#05060bcc}
+dialog p{margin:5px 0 18px;color:var(--muted)}
+dialog button{width:100%}
+#choices{display:grid;gap:5px;max-height:50dvh;overflow:auto;margin-bottom:15px}
+#choices button{justify-content:space-between;padding:0 14px;font-family:var(--mono);min-height:46px}
+#choices span{color:var(--lime);font:13px 'Noto Sans KR',sans-serif}
+#notice{position:fixed;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:88vw;z-index:5;padding:13px 20px;border-radius:10px;background:var(--text);font-weight:600;color:#1c2224;width:max-content;box-shadow:0 5px 31px #0006}
+#notice[hidden]{display:none}
+@media(min-width:931px){nav{gap:0}#states{margin-bottom:22px}}

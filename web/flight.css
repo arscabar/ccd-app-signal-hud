@@ -1,0 +1,23 @@
+@import './cards.css';
+@import './comms.css';
+@import './dial.css';
+
+:root{--bg:#091427;--field:#101f39;--edge:#88dafe38;--muted:#afc4dd;--mint:#6af5e6;--lime:var(--mint);--mist:#10244099;--glass:#081428cc;--panel:#102344;--mono:Consolas,'Courier New',monospace;--pad:clamp(14px,1.45vw,26px)}
+body.live{isolation:isolate;min-height:100dvh}
+#land{position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
+#land canvas{width:100%;height:100%}
+.live header{padding:0 3vw;gap:8px;background:linear-gradient(#060e20be,transparent);border:0;justify-content:space-between}
+.live h1{display:flex;align-items:center;gap:10px;font:700 clamp(16px,1.6vw,25px) Bahnschrift,sans-serif;letter-spacing:.14em}
+.live h1 i svg:not(#droid){width:33px;height:33px;color:var(--mint);stroke-width:2.4;filter:drop-shadow(0 0 7px #38f3db70)}
+.live h1 b{color:var(--mint);font-weight:600}
+.live .actions{gap:8px}
+.live header a,.live header button{
+ font-size:13px;padding:0 13px;height:40px;display:flex;align-items:center;gap:7px;background:var(--glass);
+ border-radius:8px;border:1px solid var(--edge);text-decoration:none;color:var(--text)
+}
+.live header a:hover,.live button:hover:enabled{background:var(--panel);color:white;border-color:var(--mint)}
+#notice{position:fixed;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);border-radius:10px;background:#1f3851;color:white;padding:12px 18px;max-width:94vw;width:max-content;border:1px solid var(--edge)}
+.live main{width:min(100%,1840px);margin:auto;flex:1;display:grid;align-items:center;grid-template-columns:clamp(225px,20vw,336px) minmax(0,1fr) clamp(310px,25vw,415px);padding:8px 3vw 5vh;gap:2vw}
+.eyebrow{color:#a4d6ec;font:600 12px/1.4 var(--mono);letter-spacing:.13em}
+.live p{word-break:keep-all;overflow-wrap:anywhere}
+.live .actions #audioPrefs{display:none}

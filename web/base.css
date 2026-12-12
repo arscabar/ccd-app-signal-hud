@@ -1,0 +1,27 @@
+:root{color-scheme:dark;--bg:#101213;--panel:#191b1d;--field:#222527;--edge:#34373b;--text:#f3f5f7;--muted:#a3a9ae;--lime:#c2f578;--mono:'Cascadia Mono',monospace;font:14px/1.5 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{display:flex;flex-direction:column;min-height:100dvh;letter-spacing:-.02em}
+[hidden]{display:none!important}
+button,select,input{min-width:0;letter-spacing:inherit;color:inherit;font:inherit}
+button,select,input[type=color],input[type=range]{cursor:pointer}
+button,i[data-icon],.actions,.row,.label,header,footer,.tools,.transport,.brand,nav .label{display:flex;align-items:center}
+button{justify-content:center;gap:8px;min-height:39px;background:transparent;border:1px solid transparent;color:#d3d7db;font-weight:550;border-radius:8px;padding:0 12px;white-space:nowrap;transition:background .16s,color .16s}
+button:hover:not(:disabled){background:#ffffff0e;color:white}
+svg:not(#droid,.orbit,#wave,#pad){width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none;flex-shrink:0}
+button:disabled{opacity:.54;cursor:default}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+header{height:74px;padding:0 2.2vw;gap:24px;border-bottom:1px solid var(--edge);background:#181a1c}
+.brand{font:650 23px Bahnschrift,sans-serif;letter-spacing:-.04em}
+.brand em{font-style:normal;color:var(--lime);margin-left:5px;font-size:19px;letter-spacing:0}
+.brand i svg:not(#droid){height:31px;width:31px;margin-right:11px;color:var(--lime);stroke-width:2.5}
+.page{border-left:1px solid #414548;color:#cfd2d3;padding-left:22px}
+.actions{margin-left:auto;gap:5px}
+.primary{margin-left:12px;background:var(--lime);color:#1a270f;padding:0 20px;font-weight:700}
+.primary:hover:not(:disabled){background:#dbffa7;color:#101c07}
+main{flex:1;display:grid;grid-template-columns:clamp(176px,16.6vw,246px) minmax(0,1fr) clamp(315px,25vw,388px)}
+nav,aside{background:var(--panel);min-width:0}
+footer{gap:14px;justify-content:space-between;border-top:1px solid var(--edge);font-size:12px;color:var(--muted);padding:11px 2.2vw}
+kbd{padding:1px 5px;background:var(--field);border:1px solid var(--edge);border-radius:4px;font:11px var(--mono)}
+#record:before{content:'';display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#859093}
+#record.dirty:before{background:#ffca6c}

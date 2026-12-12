@@ -1,0 +1,39 @@
+{
+ "cohere": {
+  "repo": "CohereLabs/cohere-transcribe-2.0",
+  "revision": "e317dfd3fbb332e2478a9d8f6672a5a73731ce6b",
+  "folder": "cohere2",
+  "files": ["alignment_tokenizer/tokenizer.json", "alignment_tokenizer/tokenizer_config.json", "chat_template.jinja", "config.json", "generation_config.json", "model.safetensors", "processor_config.json", "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json"],
+  "sha256": {
+   "model.safetensors": "fa297096a0ca09110b7d21c89a8987ed5e8bfbd377809221dd45f0da11319e30"
+  }
+ },
+ "univa": {
+  "repo": "TeamUNIVA/qwen3_asr_1.7b_ko",
+  "revision": "a8b7485274ac50e80a685f3813489fed475adc5f",
+  "folder": "univa-ko",
+  "files": ["added_tokens.json", "chat_template.jinja", "config.json", "generation_config.json", "merges.txt", "model.safetensors", "preprocessor_config.json", "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json", "vocab.json"],
+  "sha256": {
+   "model.safetensors": "eceffd53d29eba47f68da83c3c5efb312c356ceea1721b8b5129e6e1f43e49dc"
+  }
+ },
+ "buzz": {
+  "repo": "BuzzASR/korean",
+  "revision": "ee4634aaaf3d5d0cf26c5e59e676b83bb0aa2d4d",
+  "folder": "buzz-ko",
+  "files": ["added_tokens.json", "config.json", "generation_config.json", "merges.txt", "model.safetensors", "normalizer.json", "preprocessor_config.json", "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json", "vocab.json"],
+  "sha256": {
+   "model.safetensors": "4c0fa65d0f7693db234cb53a7186b368ce62e0aa357be4d3b20a8152c7e0679c"
+  }
+ },
+ "qwen": {
+  "repo": "Qwen/Qwen3-ASR-1.7B",
+  "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+  "folder": "qwen3-asr-1.7b",
+  "files": ["chat_template.json", "config.json", "generation_config.json", "merges.txt", "model-00001-of-00002.safetensors", "model-00002-of-00002.safetensors", "model.safetensors.index.json", "preprocessor_config.json", "tokenizer_config.json", "vocab.json"],
+  "sha256": {
+   "model-00001-of-00002.safetensors": "a4cd1f1a04d90b757dc7f7dd26254e69a013b19e80efe590a83c6a3bde8608d6",
+   "model-00002-of-00002.safetensors": "6e0b9d9e09e2e0238e7ef3cc8a484ab387e91b90f1900bedf88bc92d7929ccfc"
+  }
+ }
+}

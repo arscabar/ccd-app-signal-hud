@@ -23,7 +23,8 @@
 #scList li button,#vcList li button{min-height:28px;padding:0 8px;font-size:12px;border:1px solid var(--edge);border-radius:6px;flex:none}
 .clientDownloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .clientDownloads a{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--edge);background:var(--field);color:var(--mint);text-decoration:none;font-size:12px;font-weight:600}
-.clientDownloads a:hover{border-color:var(--mint);background:var(--panel)}
+.clientDownloads a:hover,.clientDownloads button:hover{border-color:var(--mint);background:var(--panel)}
+.clientDownloads button{min-height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--edge);background:var(--field);color:var(--text);font-size:12px;font-weight:600}
 #primary p{font-size:12px;color:var(--muted);margin-top:7px}
 #wake,#stopWake,#replySettings select{display:block;color:var(--text);font:inherit;width:100%;padding:0 8px;background:var(--field);border-radius:8px;height:42px;border:1px solid var(--edge);margin-top:10px}
 #primary h3{font-size:16px}
@@ -49,7 +50,8 @@
 .live #prefs{padding-top:0}
 .live #prefs form{position:sticky;top:0;background:var(--bg);padding-top:10px;padding-bottom:9px;z-index:1;margin-bottom:6px}
 .live #prefs:not([open]){display:none}
-body.live{max-width:100%;overflow-x:clip}
+html,body.live{max-width:100%;overflow-x:hidden}
+.live main{max-width:100%;box-sizing:border-box}
 .live main>*{min-width:0;max-width:100%}
 body.live.orb{min-height:100dvh;overflow:visible}
 body.live.orb #land,body.live.orb header,body.live.orb #instruments,body.live.orb #conversation,body.live.orb #speech,body.live.orb #hint,body.live.orb #engineName,body.live.orb #caption{display:none}
@@ -141,13 +143,16 @@ body.live.mini #send{width:34px;height:34px}
  body.live.mini header,body.live.mini main{animation:mini-in .2s cubic-bezier(.16,1,.3,1)}
  @keyframes mini-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 }
+#clientDownload{color:#6af5e6!important;border-color:#6af5e6;background:#0c223b;font-weight:700;white-space:nowrap}
+#clientDownload:hover{background:#123357;color:#fff!important}
 #readToggle[aria-pressed="true"]{color:var(--mint);border-color:var(--mint);background:#0f2a42}
-@media(max-width:430px){
- .live header{padding:0 10px;gap:6px}
+@media(max-width:520px){
+ .live header{height:auto;min-height:54px;padding:6px 10px;gap:6px;flex-wrap:wrap}
  .live h1{font-size:14px;gap:5px;letter-spacing:.03em}
- .live .actions{gap:4px}
- .live .actions button,.live .actions a{width:36px;height:36px;padding:0;justify-content:center;font-size:0;gap:0}
- .live .actions svg{width:18px;height:18px}
+ .live .actions{gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+ .live .actions button,.live .actions a:not(#clientDownload){width:34px;height:34px;padding:0;justify-content:center;font-size:0;gap:0}
+ .live .actions #clientDownload{height:34px;width:auto;padding:0 9px;font-size:11.5px;gap:5px}
+ .live .actions svg{width:17px;height:17px}
 }
 @media(max-width:690px){
  body.live.orb #core{right:14px;bottom:max(16px,env(safe-area-inset-bottom));width:68px;height:68px}

@@ -1,9 +1,9 @@
 import {$} from './icons.mjs'
 import {compact,afterWake,isStopWord,supported,unusable,checkAgain} from './evidence.mjs'
 import {applyVocab} from './vocab.mjs'
-async function read(model,pcm,signal){
+async function read(model,pcm,signal,session){
  const send=()=>fetch('./recognize',{method:'POST',body:pcm,signal,
-  headers:{'x-signal':'1','x-model':model,'content-type':'application/octet-stream'}})
+  headers:{...(session?{'x-hud-session':session}:{}),'x-signal':'1','x-model':model,'content-type':'application/octet-stream'}})
  let r=await send()
  if(r.status===429&&!signal.aborted){
   $('hint').textContent='다른 음성을 처리 중입니다. 다시 시도할게요.'
@@ -16,8 +16,8 @@ async function read(model,pcm,signal){
  return {id,text:text.trim()}
 }
 
-export async function transcribe(model,pcm,signal){
- return read(model,pcm,signal)
+export async function transcribe(model,pcm,signal,session){
+ return read(model,pcm,signal,session)
 }
 
 let armedUntil=0

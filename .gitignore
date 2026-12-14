@@ -49,6 +49,13 @@
 !/android/app/src/
 !/android/app/src/main/
 !/android/app/src/main/AndroidManifest.xml
+!/android/app/src/main/assets/
+!/android/app/src/main/assets/panel.css
+!/android/app/src/main/assets/ambient.mjs
+!/android/app/src/main/assets/hud-speech.mjs
+!/android/pronounce.mjs
+!/android/app/src/main/assets/pronounce.mjs
+!/android/app/src/main/assets/CMUdict-LICENSE.txt
 !/android/app/src/main/java/
 !/android/app/src/main/java/ai/
 !/android/app/src/main/java/ai/surromind/

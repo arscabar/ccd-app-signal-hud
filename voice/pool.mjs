@@ -1,6 +1,7 @@
 import {createInterface} from 'node:readline'
 import {python} from './models.mjs'
 let current,busy=false,timer
+export const idle=()=>!busy
 export const loaded=()=>current?.id||''
 function start(model){
  const proc=python('worker.py',[model.id,model.engine],['pipe','pipe','ignore'])

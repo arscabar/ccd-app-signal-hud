@@ -1,3 +1,4 @@
+import {tagged} from './standby.mjs'
 import {models,install,status} from './models.mjs'
 import {loaded,recognize,release} from './pool.mjs'
 import {gpuModels,fromGpu} from '../baekdu/profiles.mjs'
@@ -20,7 +21,7 @@ export function catalog(){
 }
 export {install}
 let busy=false
-export async function run(id,pcm){
+export async function run(id,pcm,session){
  if(busy)throw Error('busy')
  busy=true
  try{
@@ -28,7 +29,7 @@ export async function run(id,pcm){
   const src=sources()[id]
   if(gpuModels().some(x=>x.id===id)){
    await release()
-   try{return await fromGpu(id,pcm)}catch(e){
+   try{return await fromGpu(id,pcm,session?tagged(pcm,session):pcm)}catch(e){
     if(id!=='auto')throw e
     id=cpu.find(x=>x.id==='zipformer')?.id||cpu[0]?.id
    }

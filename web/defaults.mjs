@@ -57,7 +57,7 @@ section.innerHTML=`<h3>HUD 전용 기본 세션</h3>
  </div>
  <ul id="scList"></ul>
 </details>
-<details><summary>외부 서버 · API · CLI · 설치본</summary><p>등록한 서버를 선택할 수 있습니다. 외부 API나 CLI는 허브 PC에서 providers.json에 등록하세요.</p><div class="clientDownloads"><a href="./clients/signal-hud-desktop.exe" target="_blank" rel="noopener noreferrer" download>Windows 투명 HUD (.exe)</a><a href="./clients/signal-hud-android.apk" target="_blank" rel="noopener noreferrer" download>Android 오버레이 (.apk)</a></div><div id="tauriHubRow" hidden><button type="button" id="tauriSwitchHub">연결된 허브 주소 변경</button></div></details>`
+<details><summary>외부 서버 · API · CLI · 설치본</summary><p>등록한 서버를 선택할 수 있습니다. 외부 API나 CLI는 허브 PC에서 providers.json에 등록하세요.</p><div class="clientDownloads"><a href="./clients/signal-hud-desktop.exe" target="_blank" rel="noopener noreferrer" download>Windows 투명 HUD (.exe)</a><a href="./clients/signal-hud-android.apk" target="_blank" rel="noopener noreferrer" download>Android 오버레이 (.apk)</a><button type="button" id="copyHudUrl">연결 주소 복사</button></div><div id="tauriHubRow" hidden><button type="button" id="tauriSwitchHub">연결된 허브 주소 변경</button></div></details>`
 $('prefs').querySelector('h2').textContent='HUD 설정'
 $('prefs').setAttribute('aria-label','HUD 설정')
 $('prefs').insertBefore(section,$('mobileControls'))
@@ -204,6 +204,18 @@ bindTrainer($('stopTrain'),$('stopTrainStatus'),stopWake,'signalStopWake','종�
  drawVocab()
 }
 {
+ const copyBtn=$('copyHudUrl')
+ if(copyBtn){
+  copyBtn.onclick=async()=>{
+   const url=new URL('./home.html?orb=1',location.href).href
+   try{
+    await navigator.clipboard.writeText(url)
+    inform('연결 주소를 복사했습니다: '+url)
+   }catch{
+    prompt('아래 주소를 복사해 앱에 붙여넣으세요.',url)
+   }
+  }
+ }
  const tauriInvoke=window.__TAURI_INTERNALS__?.invoke||window.__TAURI__?.core?.invoke
  const row=$('tauriHubRow'),btn=$('tauriSwitchHub')
  if(tauriInvoke&&row&&btn){

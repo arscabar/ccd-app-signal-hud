@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#091427" android:fillViewport="true">
+<LinearLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#091427"
@@ -9,16 +12,22 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SIGNAL HUD"
+        android:text="SIGNAL HUD · GPU 대기"
         android:textColor="#6AF5E6"
         android:textSize="22sp"
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/warmStatus"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:accessibilityLiveRegion="polite"
+        android:textColor="#EEF6FF" android:textSize="15sp" />
+
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="허브 PC 또는 Tailscale Signal HUD 주소를 입력하고 동그라미 오버레이를 시작하세요."
+        android:text="시작하면 마이크가 계속 켜집니다. 시동어 전에도 감지한 발화가 허브의 음성 인식 모델로 전송됩니다. 알림 또는 아래 중지 버튼으로 끌 수 있습니다."
         android:textColor="#AFC4DD"
         android:textSize="13sp" />
 
@@ -28,13 +37,47 @@
         android:layout_height="48dp"
         android:layout_marginTop="20dp"
         android:background="#101F39"
-        android:hint="https://허브주소/apps/signal-hud/home.html?mini=1"
+        android:hint="https://허브주소/apps/signal-hud/home.html"
         android:inputType="textUri"
         android:paddingHorizontal="12dp"
         android:textColor="#EEF6FF"
         android:textColorHint="#64748B"
         android:textSize="14sp" />
 
+    <EditText
+        android:id="@+id/wake"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="시동어 · 기본 시그널"
+        android:textColor="#EEF6FF"
+        android:textColorHint="#AFC4DD"
+        android:maxLength="80"
+        android:singleLine="true" />
+    <EditText
+        android:id="@+id/stopWord"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="종료어 · 기본 그만, 바이바이"
+        android:textColor="#EEF6FF"
+        android:textColorHint="#AFC4DD"
+        android:maxLength="80"
+        android:singleLine="true" />
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#AFC4DD"
+        android:text="시동어와 종료어는 쉼표로 구분하세요. 예) Hey Nova, 헤이 노바 · Goodbye, 잘 가" />
+    <Button
+        android:id="@+id/primary" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="기본 인식기 · 자동 (GPU 서버 우선)" />
+    <Button
+        android:id="@+id/secondary" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="외국어 호출 보조 · 사용 안 함" />
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#AFC4DD"
+        android:text="영어 이름은 한글 발음도 비교합니다. 보조 인식기를 선택하면 외국어 시동어·종료어 확인 시 해당 인식기로도 음성이 전송됩니다." />
     <Button
         android:id="@+id/btnOverlayPerm"
         android:layout_width="match_parent"
@@ -49,13 +92,20 @@
         android:layout_marginTop="8dp"
         android:text="2. 마이크 · 알림 권한 허용" />
 
+    <CheckBox
+        android:id="@+id/showOrb" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp"
+        android:textColor="#EEF6FF" android:text="대기 중 동그라미 표시" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#AFC4DD"
+        android:text="숨겨도 시동어나 알림의 ‘대화 열기’로 호출할 수 있습니다. 앱 실행 시 저장된 허브에서 예열합니다. 마이크 중지 후에도 유지하며 앱 종료 시 반환합니다." />
     <Button
         android:id="@+id/btnStart"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="20dp"
         android:backgroundTint="#6AF5E6"
-        android:text="동그라미 HUD 시작"
+        android:text="상시 마이크 시작"
         android:textColor="#081529"
         android:textStyle="bold" />
 
@@ -64,5 +114,12 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginTop="8dp"
-        android:text="오버레이 중지" />
+        android:text="마이크와 오버레이 중지" />
+    <Button
+        android:id="@+id/btnExit"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:text="앱 종료 · 인식기 반환" />
 </LinearLayout>
+</ScrollView>

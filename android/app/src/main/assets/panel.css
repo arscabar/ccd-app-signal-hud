@@ -1,0 +1,39 @@
+html,body.live{background:transparent!important;overflow:hidden;height:100%;min-height:0}
+.live header,#land,#instruments,#speech,#caption,#quick,#sent,#transcript,
+.live .sectionTitle,.live:not(.awake) #conversation,.live:not(.awake) #meter{display:none!important}
+body.live main{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;
+ width:100%;height:100%;max-width:none;padding:0;margin:0}
+.live #core{display:flex;flex-direction:column;align-items:center;width:100%}
+.live #stage{padding:0}
+.live #stage:before{display:none}
+.live .dial{width:min(94vw,94dvh);color:var(--mint)}
+.live.awake .dial{width:min(142px,46dvh)}
+.live .dial:before{background:var(--glass);box-shadow:0 3px 16px #0006}
+.live .spectrum{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live #meter{display:block;width:118px;height:20px;margin:0;filter:drop-shadow(0 1px 3px var(--bg))}
+.live #conversation{width:calc(100% - 12px);height:auto;flex:none;min-height:0;max-height:none;
+ padding:10px;gap:8px;border-radius:24px;background:var(--glass);backdrop-filter:blur(18px)}
+.live #hint{display:block;color:var(--text);font:600 19px/1.55 sans-serif;text-align:center;
+ overflow-x:auto;white-space:nowrap;margin:0;padding:0 6px;scrollbar-width:none}
+.live #write{margin:0;padding:4px 6px;align-items:center;border-radius:16px}
+.live #draft{height:44px;min-height:0;font-size:18px;line-height:26px;padding:9px}
+.live #send{width:44px;height:44px}
+.live #question:not([hidden]){max-height:80px;overflow:auto}
+.live:has(#question:not([hidden])) .dial{width:68px}
+@media(max-height:235px){
+ .live.awake .dial{width:54px}
+ .live.awake #meter{display:none}
+}
+
+#micState{font:600 13px/1.4 sans-serif;color:var(--mint);background:var(--bg);
+ border:1px solid var(--edge);padding:3px 10px;border-radius:16px;max-width:96vw;
+ text-align:center;pointer-events:none;overflow-wrap:anywhere}
+#micState:is([data-state="무음"],[data-state="끊김"],[data-state="확인"],[data-state="오류"],[data-state="지연"],[data-state="다시"]){color:var(--text);border-color:currentColor}
+.live:not(.awake) #micState{position:absolute;bottom:0;font-size:11px;padding:1px 6px}
+.live:not(.awake) #micState:is([data-state="인식"],[data-state="감지"]){background:var(--mint);color:var(--bg)}
+.live.awake #core{gap:3px}
+.live.awake .dial{width:min(136px,40dvh)}
+.live.awake:has(#question:not([hidden])) .dial{width:60px}
+@media(max-height:235px){.live.awake .dial{width:46px}}
+
+body.voiceOnly:not(.awake) main{visibility:hidden}

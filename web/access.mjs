@@ -8,6 +8,15 @@ export async function input(){
  if(!isSecureContext)throw Error('https')
  if(blocked())throw Error('policy')
  if(!media()?.getUserMedia)throw Error('unsupported')
+ if(window.SignalAndroid){
+  try{return await media().getUserMedia({audio:true})}
+  catch(e){
+   if(e.name!=='NotReadableError')throw e
+   await new Promise(resolve=>setTimeout(resolve,450))
+   if(document.hidden)throw e
+   return media().getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+  }
+ }
  try{
   return await media().getUserMedia({audio:{
    channelCount:1,echoCancellation:true,noiseSuppression:true
@@ -37,6 +46,12 @@ const errors={
  nodata:'마이크가 열렸지만 입력이 들어오지 않아요. 입력 장치를 확인하세요.'
 }
 export async function explain(reason,hint){
+ if(window.SignalAndroid&&['NotReadableError','NotAllowedError','SecurityError'].includes(reason)){
+  hint.textContent=reason==='NotReadableError'?
+   '마이크를 시작하지 못했어요. 휴대폰의 마이크 액세스가 켜져 있는지 확인하고, 통화나 녹음을 마친 뒤 다시 눌러 주세요.':
+   '설정 → 앱 → Signal HUD → 권한에서 마이크를 허용해 주세요.'
+  return
+ }
  let state
  try{state=(await navigator.permissions.query({name:'microphone'})).state}catch{}
  const denied=reason==='NotAllowedError'||reason==='SecurityError'

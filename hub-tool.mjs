@@ -2,13 +2,15 @@ import {write} from './outputs.mjs'
 import {handoff} from './handoff.mjs'
 import {change} from './hub-actions.mjs'
 import {query} from './hub-queries.mjs'
+import {resolveClientAction} from './client-actions.mjs'
+import {buildBriefing} from './briefing.mjs'
 import {clean} from './safe-text.mjs'
 const size={save:3,ls:1,read:2,search:2,log:2,projects:1,files:3,artifacts:2,gpu:1,
  'gpu-plan':3,apps:1,'app-runs':2,'app-data':2,calendar:2,schedules:1,runs:2,notices:1,
- research:1,answer:3,send:3,new:4,run:3,schedule:3,event:4,todo:3}
+ research:1,briefing:1,answer:3,send:3,new:4,run:3,schedule:3,event:4,todo:3,open:2,hud:2}
 const labels={save:'결과 파일 저장 중',ls:'허브 세션 조회',search:'이전 대화 검색',read:'세션 확인',log:'기록 확인',
  apps:'설치된 앱 조회',gpu:'GPU 상태 확인',calendar:'일정 조회',projects:'프로젝트 확인',
- files:'파일 검색',send:'작업 대상 확인',new:'새 작업 준비'}
+ files:'파일 검색',send:'작업 대상 확인',new:'새 작업 준비',open:'웹 열기 준비',hud:'HUD 화면 전환',briefing:'오늘 브리핑 정리 중'}
 export function valid(args){
  if(!Array.isArray(args)||args.some((x,i)=>typeof x!=='string'||!x.trim()||clean(x)!==x||
   (args[0]==='save'&&i===2?x.length>40000:x.length>2400||/[\x00-\x1f]/.test(x))))return false
@@ -26,6 +28,15 @@ export async function execute(args,control){
    const file=write(args[1],args[2])
    control.files?.push(file)
    return {success:true,text:'저장됨: '+file.name}
+  }
+  if(op==='briefing'){
+   return {success:true,text:await buildBriefing()}
+  }
+  if(op==='open'||op==='hud'){
+   const action=resolveClientAction(op,args[1])
+   control.clientActions?.push(action)
+   return {success:true,text:op==='open'?'호출한 기기에서 열기 요청: '+action.label:
+    'HUD 화면 전환 요청: '+(action.value?'동그라미 모드':'전체 화면')}
   }
   const result=['send','new','answer'].includes(op)?await handoff(args,control):
    ['run','schedule','event','todo'].includes(op)?await change(args,control):await query(args)

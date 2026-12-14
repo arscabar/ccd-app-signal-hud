@@ -4,16 +4,43 @@ import {capture} from './listener.mjs'
 import {level} from './ring.mjs'
 import {dictate} from './dictate.mjs'
 import {recognize,listening} from './listen-check.mjs'
-import {selected,endOnQuiet,lock} from './inputs.mjs'
+import {selected,endOnQuiet,lock,blockMic} from './inputs.mjs'
 const button=$('microphone'),cancel=$('cancelMic'),hint=$('hint')
-export function hands(status,desk){
- let mic
+export function hands(status,desk,onWake){
+ let mic,blocked,resume=false,interrupt,manual
+ function forget(){resume=false}
+ document.addEventListener('visibilitychange',forget)
+ window.addEventListener('pagehide',forget)
+ $('hands').addEventListener('change',forget)
+ desk.activity((busy,room)=>{
+  if(room===null)forget()
+  if(blocked===busy)return
+  blocked=busy
+  if(busy)interrupt?.()
+  blockMic(busy)
+  if(busy){
+   hint.textContent='마이크 꺼짐 · 응답 대기 중'
+   return
+  }
+  const restart=resume&&room?.state!=='error'&&!document.hidden&&$('hands').checked
+  forget()
+  if(restart&&!button.disabled)button.click()
+ })
  button.onclick=()=>{
-  if(mic)return mic.stop()
+  if(blocked)return
+  if(mic){manual=true;return mic.stop()}
+  manual=false
   const model=selected(),meter=model==='meter'
   let began=desk.current()
   const continuous=$('hands').checked&&!meter
   const request=new AbortController()
+  let paused=false
+  interrupt=()=>{
+   paused=true
+   resume=continuous&&!manual&&!document.hidden
+   request.abort()
+   mic?.cancel()
+  }
   lock(true)
   button.disabled=true
   hint.textContent=meter?'마이크 준비 중…':'음성 감지 준비 중…'
@@ -31,7 +58,13 @@ export function hands(status,desk){
    try{
     const text=await recognize(model,pcm,request.signal,stats)
     if(request.signal.aborted)return
-    hint.textContent=dictate(text,desk,()=>{request.abort();mic?.stop()},overlap||!!desk.current()?.target&&began!==desk.current(),began?.model)
+    if(!text){
+     onWake?.()
+     if(!paused)hint.textContent='네, 듣고 있어요… (호출어 없이 말씀하세요)'
+     return
+    }
+    const message=dictate(text,desk,()=>{request.abort();mic?.stop()},overlap||!!desk.current()?.target&&began!==desk.current(),began?.model)
+    if(!paused)hint.textContent=message
    }catch(e){
     if(!request.signal.aborted)hint.textContent=e.message
    }finally{
@@ -60,7 +93,7 @@ export function hands(status,desk){
     hint.textContent=listening(continuous,meter)
    },
    async done(reason,pcm,stats){
-    if(reason)desk.cancel()
+    if(reason&&!paused)desk.cancel()
     if(!pcm)request.abort()
     mic=null
     level(null)
@@ -68,9 +101,11 @@ export function hands(status,desk){
     button.innerHTML=icon('mic')+'마이크 켜기'
     cancel.hidden=true
     if(pcm)await phrase(pcm,false,stats)
+    interrupt=null
     const message=hint.textContent
     lock(false)
     status('')
+    if(paused)return
     const known={inUse:'다른 탭에서 마이크를 사용 중이에요.',silent:'조금 더 크게 말씀해 주세요.',cancel:'음성 입력을 취소했어요.'}
     if(reason&&known[reason])hint.textContent=known[reason]
     else if(reason){

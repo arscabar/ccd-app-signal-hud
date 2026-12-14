@@ -6,7 +6,7 @@ $('conversation').innerHTML=`
  <button id="room" aria-label="기본 세션 설정" title="기본 세션 설정">${icon('cpu')} 설정</button></div>
  <div id="transcript" role="log" aria-label="HUD 대화"></div>
  <div id="quick"><span class="eyebrow">음성으로도 말할 수 있어요</span>
-  <button>세션 목록</button><button>진행 중인 작업</button>
+  <button>오늘 브리핑</button><button>세션 목록</button><button>진행 중인 작업</button>
  </div>
  <div id="question" hidden></div>
  <form id="write">

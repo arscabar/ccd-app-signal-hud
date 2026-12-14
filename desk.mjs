@@ -5,9 +5,10 @@ import {controls} from './controls.mjs'
 import {append,profile,save,failure} from './profile.mjs'
 import {follow,ticket} from './follow.mjs'
 const waiting=new Set()
-let rev=randomUUID(),state='idle',run
+let rev=randomUUID(),state='idle',run,lastClientActions=[]
 const snapshot=()=>({rev,state,model:profile.model,messages:profile.messages,
- ...selection(),...run?.view(),tracking:profile.pending.length,models:models()})
+ ...selection(),...run?.view(),tracking:profile.pending.length,models:models(),
+ clientActions:lastClientActions})
 function update(){
  rev=randomUUID()
  for(const wake of waiting)wake()
@@ -31,6 +32,7 @@ async function handle(data){
  const control=run=controls(update,track)
  try{
   const answer=await dispatch(data,profile,control)
+  if(control.clientActions?.length)lastClientActions=control.clientActions
   append('assistant',control.cancelled?failure(Error('cancel')):answer,profile.model,control.files)
   state=selection().target?'wait':'done'
  }catch(e){

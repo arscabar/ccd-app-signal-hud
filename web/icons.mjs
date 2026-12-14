@@ -18,7 +18,9 @@ const icons={
  sound:'M3 9h4l6-5v16l-6-5H3zM16 8q4 4 0 8m3-11q6 7 0 14',
  mute:'M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5-5 5',
  photo:'M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4M15 8h1',
- x:'M5 5l14 14M5 19 19 5',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4'
+ x:'M5 5l14 14M5 19 19 5',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',
+ mini:'M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7',
+ orb:'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0'
 }
 export const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'
 export const $=id=>document.getElementById(id)

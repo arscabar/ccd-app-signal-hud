@@ -12,7 +12,7 @@ export function controls(change,track){
   else resolve()
   progress(ok?'승인한 작업을 처리하고 있어요':'취소하고 있어요')
  }
- return {progress,track,decide,files:[],
+ return {progress,track,decide,files:[],clientActions:[],
   get closed(){return closed},
   get waiting(){return !!pending},
   get cancelled(){return cancelled},

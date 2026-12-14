@@ -1,5 +1,6 @@
 import {$} from './icons.mjs'
-import {compact,afterWake,supported,unusable,checkAgain} from './evidence.mjs'
+import {compact,afterWake,isStopWord,supported,unusable,checkAgain} from './evidence.mjs'
+import {applyVocab} from './vocab.mjs'
 async function read(model,pcm,signal){
  const send=()=>fetch('./recognize',{method:'POST',body:pcm,signal,
   headers:{'x-signal':'1','x-model':model,'content-type':'application/octet-stream'}})
@@ -15,17 +16,34 @@ async function read(model,pcm,signal){
  return {id,text:text.trim()}
 }
 
+export async function transcribe(model,pcm,signal){
+ return read(model,pcm,signal)
+}
+
+let armedUntil=0
+export const armWake=(ms=15000)=>{armedUntil=Date.now()+ms}
+export const disarmWake=()=>{armedUntil=0}
+export const isArmed=()=>Date.now()<armedUntil
+
 const uncertain='말소리가 불확실해 보내지 않았어요. 다시 말씀해 주세요.'
 export async function recognize(model,pcm,signal,stats){
  if(!supported(stats))throw Error(uncertain)
- const {id,text}=await read(model,pcm,signal)
+ const {id,text:rawText}=await read(model,pcm,signal)
+ const text=applyVocab(rawText)
  $('engineName').textContent=Array.from($('model').options).find(o=>o.value===id)?.text||id
  if(unusable(text))throw Error(uncertain)
  const key=compact(text)
- if(/^(마이크끄기|마이크꺼줘|듣기종료|그만듣기|듣기중지)$/.test(key))return text
+ const fuzzy=$('wakeFuzzy')?.checked??false
+ if(isStopWord(text,$('stopWake')?.value,fuzzy)){disarmWake();return text}
  const word=$('wake').value.trim()
- const phrase=afterWake(text,word)
- if(!phrase)throw Error('“'+word+'”로 시작해 한 문장으로 말씀해 주세요.')
+ const armed=word&&isArmed()
+ const phrase=armed?text:afterWake(text,word,fuzzy)
+ if(phrase===null)throw Error('“'+(word.split(',')[0].trim()||word)+'”로 시작해 한 문장으로 말씀해 주세요.')
+ if(!armed&&word&&!phrase){
+  armWake(15000)
+  return ''
+ }
+ disarmWake()
  if($('autoTalk').checked){
   if(!supported(stats,text))throw Error(uncertain)
   if(id==='ext-baekdu-buzz'&&checkAgain(text)){
@@ -37,8 +55,9 @@ export async function recognize(model,pcm,signal,stats){
  return phrase
 }
 export function listening(continuous,meter){
- const wake=$('wake').value.trim()
+ const wake=$('wake').value.trim().split(',')[0].trim()
  if(meter)return '이 기기에서만 표시해요.'
+ if(wake&&isArmed())return '네, 듣고 있어요… (호출어 없이 말씀하세요)'
  if(wake)return '“'+wake+'”로 시작해 한 문장으로 말씀하세요.'
  if(!continuous)return '최대 30초까지 듣습니다.'
  return $('autoTalk').checked?'바로 대화 중 · “듣기 종료”로 마치세요.':'“세션 목록” · “보내기” · “듣기 종료”'

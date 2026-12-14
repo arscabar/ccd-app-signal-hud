@@ -14,7 +14,11 @@
 <header>
  <h1><i data-icon="logo"></i> SIGNAL <b>HUD</b></h1>
  <div class="actions">
+  <a id="clientDownload" hidden target="_blank" rel="noopener noreferrer" download><i data-icon="export"></i><span></span></a>
+  <button id="miniToggle" type="button" aria-label="미니 플로팅 HUD" title="미니 플로팅 HUD"><i data-icon="mini"></i></button>
+  <button id="orbToggle" type="button" aria-expanded="true" aria-label="동그라미 모드로 접기" title="동그라미 모드로 접기"><i data-icon="orb"></i></button>
   <button id="audioPrefs" aria-label="음성 인식 설정" title="음성 인식 설정"><i data-icon="voice"></i></button>
+  <button id="readToggle" type="button" aria-pressed="false" aria-label="답변 읽어주기 켜기" title="답변 읽어주기 켜기"><i data-icon="sound"></i></button>
   <button id="speaker"></button>
   <a href="./index.html?hud"><i data-icon="edit"></i>꾸미기</a>
  </div>

@@ -2,6 +2,8 @@ import {shortcut,match} from './lookup.mjs'
 import {jobs,prepare,caption} from './jobs.mjs'
 import {submit} from './handoff.mjs'
 import {reply} from './replies.mjs'
+import {shortcutClientAction} from './client-actions.mjs'
+import {isBriefingRequest,buildBriefing} from './briefing.mjs'
 let all=[],start=0,task='',pending
 export function clear(){
  pending=null
@@ -22,6 +24,18 @@ export async function dispatch(data,profile,control){
   if(!p)throw Error('conflict')
   await submit(p,control)
   return '「'+p.target.title+'」에 요청을 전달했습니다.'
+ }
+ const direct=shortcutClientAction(data.text)
+ if(direct){
+  clear()
+  control.clientActions?.push(direct)
+  return direct.type==='open_url'?direct.label+'을(를) 호출한 기기에서 엽니다.':
+   direct.value?'동그라미 모드로 접습니다.':'전체 화면으로 펼칩니다.'
+ }
+ if(isBriefingRequest(data.text)){
+  clear()
+  control.progress('오늘 브리핑 정리 중')
+  return buildBriefing()
  }
  const action=shortcut(data.text,page())
  if(!action){

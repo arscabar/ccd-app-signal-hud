@@ -2,6 +2,12 @@ import {$,inform} from './icons.mjs'
 import {api} from './storage.mjs'
 const model=$('model'),install=$('install'),auto=$('auto')
 let data,locked=false,timer,previous
+let blocked=false
+export function blockMic(value){
+ blocked=value
+ if(data&&!locked)refresh()
+ else if(value)$('microphone').disabled=true
+}
 export const selected=()=>model.value
 export const endOnQuiet=()=>auto.checked
 auto.checked=localStorage.signalQuiet!=='0'
@@ -36,7 +42,8 @@ function refresh(){
  $('availability').textContent=meter?'이 기기에서 파형만 표시':mode?'원격 GPU · '+mode:ok?labels[m.type]||'로컬 인식 · 한국어':
   data.failed===selected()?'설치를 확인하세요.':'처음 한 번만 설치하세요.'
  if(!locked){
-  $('microphone').disabled=!ok
+  $('microphone').disabled=blocked||!ok
+  if(blocked){$('hint').textContent='마이크 꺼짐 · 대화 상태 확인 중';return}
   $('hint').textContent=meter?'음성을 전송하거나 저장하지 않아요.':
    !ok?'음성 설정에서 모델을 설치하세요.':m.name+($('autoTalk').checked?' · 바로 대화':' · 확인 후 전송')
  }

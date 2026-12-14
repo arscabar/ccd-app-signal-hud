@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#091427"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SIGNAL HUD"
+        android:textColor="#6AF5E6"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="허브 PC 또는 Tailscale Signal HUD 주소를 입력하고 동그라미 오버레이를 시작하세요."
+        android:textColor="#AFC4DD"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/urlInput"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:background="#101F39"
+        android:hint="https://허브주소/apps/signal-hud/home.html?mini=1"
+        android:inputType="textUri"
+        android:paddingHorizontal="12dp"
+        android:textColor="#EEF6FF"
+        android:textColorHint="#64748B"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btnOverlayPerm"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:text="1. 다른 앱 위에 표시 권한 허용" />
+
+    <Button
+        android:id="@+id/btnMicPerm"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:text="2. 마이크 · 알림 권한 허용" />
+
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#6AF5E6"
+        android:text="동그라미 HUD 시작"
+        android:textColor="#081529"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnStop"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:text="오버레이 중지" />
+</LinearLayout>

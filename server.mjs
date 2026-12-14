@@ -48,6 +48,19 @@ const server=http.createServer(async(req,res)=>{
     return await themes(req,send,name)
    }
   }
+  if(name==='clients/signal-hud-desktop.exe'||name==='clients/signal-hud-android.apk'){
+   if(req.method!=='GET')return send(405)
+   const fileName=name.split('/').pop()
+   const localFile=new URL(fileName.endsWith('.exe')?'./desktop/target/release/signal-hud-desktop.exe':'./android/app/build/outputs/apk/debug/app-debug.apk',import.meta.url)
+   if(fs.existsSync(localFile)){
+    res.writeHead(200,{'content-type':'application/octet-stream','content-disposition':'attachment; filename="'+fileName+'"'})
+    fs.createReadStream(localFile).pipe(res)
+    return
+   }
+   res.writeHead(302,{location:'https://github.com/arscabar/ccd-app-signal-hud/releases/latest/download/'+fileName})
+   res.end()
+   return
+  }
   if(req.method!=='GET'||!/^[-\w]+\.(html|mjs|css|svg)$/.test(name))return send(404)
   const file=new URL('./web/'+name,import.meta.url)
   if(!fs.existsSync(file))return send(404)

@@ -47,6 +47,12 @@
       "cmd": "node launch.cjs"
     },
     {
+      "id": "window",
+      "label": "독립 창으로 열기",
+      "kind": "command",
+      "cmd": "node launch-window.cjs"
+    },
+    {
       "id": "stop",
       "label": "앱 중지",
       "kind": "command",

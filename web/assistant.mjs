@@ -4,6 +4,8 @@ import {draft,display,fill} from './hud-console.mjs'
 import {defaults} from './defaults.mjs'
 export function assistant(status){
  let room,controller,timer,sending=false
+ let onActivity,onClientAction
+ const seenActions=new Set()
  const button=$('send')
  const pending=outbox({current:()=>room,busy:()=>sending,
   send:text=>{
@@ -22,6 +24,7 @@ export function assistant(status){
   clearTimeout(timer)
   controller?.abort()
   const {signal}=controller=new AbortController()
+  if(op==='ask'||op==='confirm')onActivity?.(true)
   update()
   try{
    const r=await fetch('./channel',{method:'POST',headers:{'x-signal':'1','content-type':'application/json'},
@@ -30,6 +33,13 @@ export function assistant(status){
    const next=await r.json()
    if(signal.aborted||next.unchanged)return
    room=next
+   if(Array.isArray(room.clientActions)){
+    for(const a of room.clientActions){
+     if(!a?.id||seenActions.has(a.id))continue
+     seenActions.add(a.id)
+     if(op!=='home')onClientAction?.(a)
+    }
+   }
    if(!voice&&op==='ask'&&text===draft.value)draft.value=''
    defaults(room,act)
    display(room,act)
@@ -55,6 +65,7 @@ export function assistant(status){
      timer=setTimeout(()=>act(room?'watch':'home'),room?80:3500)
      pending.resume()
     }
+    if(!sending)onActivity?.(!room||room.state==='work'||room.tracking>0,room)
    }
   }
  }
@@ -77,5 +88,7 @@ export function assistant(status){
  }
  $('quick').querySelectorAll('button').forEach(b=>b.onclick=()=>act('ask',b.textContent))
  act('home')
- return {act,current:()=>room,voice:pending.voice,cancel:pending.clear}
+ return {act,current:()=>room,voice:pending.voice,cancel:pending.clear,
+  activity(fn){onActivity=fn;fn(true)},
+  clientAction(fn){onClientAction=fn}}
 }
